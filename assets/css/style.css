@@ -159,7 +159,11 @@ code {
   display: flex; align-items: center;
   padding: calc(var(--bar-h) + 52px) 0 72px;
   color: var(--blue);
-  background: var(--white);
+  /* The crowd photo sits under a white wash so the blue title stays readable. */
+  background:
+    linear-gradient(rgba(255,255,255,0.84), rgba(255,255,255,0.84)),
+    url("../img/hero_crowd.jpg") center / cover no-repeat,
+    var(--white);
 }
 .hero-inner { position: relative; z-index: 2; width: 100%; text-align: center; }
 
@@ -199,7 +203,7 @@ code {
 }
 .hero-course {
   margin: 0;
-  font: 600 0.78rem var(--display); letter-spacing: 0.04em; text-transform: uppercase;
+  font: 600 0.78rem/1.6 var(--display); letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--ink-soft);
 }
 
