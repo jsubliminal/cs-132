@@ -244,8 +244,6 @@ window.SITE = {
   },
 
   findings: {
-    intro:
-      "Two charts per research question from our analysis notebook, the hypothesis test results, and the whole story on one map.",
     items: [
       {
         rq: "RQ1",
@@ -374,8 +372,6 @@ window.SITE = {
   ],
 
   methodology: {
-    intro:
-      "A short account of how the data is prepared, so that every number on this page can be traced back to a variable.",
     steps: [
       {
         title: "Variables",

@@ -238,8 +238,8 @@ code {
 .sdg-block { margin-top: clamp(40px, 6vw, 72px); }
 .sdg-block .eyebrow-lg { color: var(--blue); }
 .sdg-intro { color: var(--ink-soft); max-width: 60ch; }
-.sdg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 8px; align-items: start; }
-.sdg-card { border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--blue-line); }
+.sdg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 8px; align-items: stretch; }
+.sdg-card { border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--blue-line); display: flex; flex-direction: column; }
 
 .sdg-tile {
   display: flex; align-items: center; gap: 18px;
@@ -247,7 +247,7 @@ code {
 }
 .sdg-tile-num { font: 800 clamp(3.2rem, 6vw, 4.6rem)/0.8 var(--display); letter-spacing: -0.05em; }
 .sdg-tile-name { font: 800 clamp(1.15rem, 2vw, 1.5rem)/0.95 var(--display); text-transform: uppercase; letter-spacing: -0.01em; max-width: 14ch; }
-.sdg-body { padding: clamp(22px, 3vw, 32px); color: var(--ink); }
+.sdg-body { padding: clamp(22px, 3vw, 32px); color: var(--ink); flex: 1; display: flex; flex-direction: column; }
 .sdg-goal { font: 700 1.02rem/1.3 var(--display); margin-bottom: 20px; }
 .sdg-goal span { color: var(--sdg); }
 .sdg-target { padding: 18px 0; border-top: 1px solid var(--blue-line); }
@@ -262,7 +262,7 @@ code {
   transition: transform 100ms ease-out;
 }
 .sdg-rqs a:active { transform: scale(0.95); }
-.sdg-why { font-size: 0.95rem; color: var(--ink-soft); margin: 4px 0 0; padding-top: 18px; border-top: 1px solid var(--blue-line); }
+.sdg-why { font-size: 0.95rem; color: var(--ink-soft); margin: auto 0 0; padding-top: 18px; border-top: 1px solid var(--blue-line); }
 
 .hyp { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-bottom: 10px; }
 .hyp:last-child { margin-bottom: 0; }
@@ -388,7 +388,8 @@ code {
 .tone-blue .data-block { border-top-color: rgba(255, 255, 255, 0.6); }
 .tone-blue .data-block h3, .tone-blue .data-block-body strong { color: var(--white); }
 .tone-blue .data-block-body { color: rgba(255, 255, 255, 0.9); }
-.conclusion-body { max-width: 70ch; font-size: 1.15rem; color: var(--ink); }
+.conclusion-body { font-size: 1.15rem; color: var(--ink); }
+#discussion .lede { max-width: none; }
 
 .constraints {
   margin-top: 32px;
@@ -414,15 +415,15 @@ code {
 .finding-rq { font: 900 clamp(2.4rem, 4.6vw, 3.6rem)/0.8 var(--display); letter-spacing: -0.05em; }
 .finding-head h3 { font: 800 clamp(1.25rem, 2.2vw, 1.7rem)/1 var(--display); letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 6px; }
 .finding-q { font: italic 600 0.8rem var(--display); text-transform: uppercase; letter-spacing: 0.02em; opacity: 0.8; margin: 0; }
-.finding-summary { max-width: 68ch; margin: 22px 0 0; }
-.finding-test { max-width: 68ch; margin: 16px 0 0; font-size: 0.9rem; }
+.finding-summary { margin: 22px 0 0; }
+.finding-test { margin: 16px 0 0; font-size: 0.9rem; }
 .finding-test summary { cursor: pointer; font: 700 0.85rem var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
 .finding-test p, .finding-test ul { margin: 10px 0 0; }
 .finding-test li + li { margin-top: 6px; }
 /* One chart per row: the exported charts are 16:9 slides whose small text needs the full width. */
 .finding-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 26px; }
 .finding-summary p:last-child { margin-bottom: 0; }
-.ml-note { max-width: 80ch; margin: 28px 0 0; font-size: 0.85rem; opacity: 0.8; }
+.ml-note { margin: 28px 0 0; font-size: 0.85rem; opacity: 0.8; }
 
 @media (max-width: 600px) {
   .finding-head { grid-template-columns: auto 1fr; gap: 10px 16px; }
