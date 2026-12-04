@@ -87,6 +87,8 @@ code {
     var(--blue-field);
 }
 .tone-white { background: var(--white); color: var(--ink); }
+/* Findings and Machine Learning sit back to back in blue: one shared background so no seam shows between them. */
+.blue-run > .tone-blue { background: none; }
 .tone-white .display { color: var(--blue); }
 
 .section-head { display: grid; gap: 24px; margin-bottom: clamp(40px, 6vw, 72px); }
@@ -451,7 +453,10 @@ code {
 .results .is-reject td:nth-child(8) { color: var(--blue); font-weight: 600; white-space: nowrap; }
 .results .is-keep td:nth-child(8) { white-space: nowrap; }
 .nutshell iframe { display: block; width: 100%; height: 80vh; border: 0; border-radius: 8px; }
-.nutshell .chart-caption p { margin: 0 0 8px; max-width: 80ch; }
+/* Lines the caption up with the map page's own side padding (18px, 12px when the map is under 600px wide). */
+.nutshell .chart-caption { padding: 0 18px; }
+.nutshell .chart-caption p { margin: 0 0 8px; }
+@media (max-width: 700px) { .nutshell .chart-caption { padding: 0 12px; } }
 
 .bar-chart { display: grid; gap: 10px; }
 .bar-row { display: grid; grid-template-columns: minmax(80px, 34%) 1fr auto; align-items: center; gap: 12px; font-size: 0.85rem; }
