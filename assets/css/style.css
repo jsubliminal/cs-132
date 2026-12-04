@@ -161,7 +161,7 @@ code {
   color: var(--blue);
   /* The crowd photo sits under a white wash so the blue title stays readable. */
   background:
-    linear-gradient(rgba(255,255,255,0.84), rgba(255,255,255,0.84)),
+    linear-gradient(rgba(255,255,255,0.68), rgba(255,255,255,0.68)),
     url("../img/hero_crowd.jpg") center / cover no-repeat,
     var(--white);
 }
@@ -207,6 +207,11 @@ code {
   color: var(--ink-soft);
 }
 
+.hero-credit {
+  position: absolute; right: 16px; bottom: 12px; z-index: 2; margin: 0;
+  font: 500 0.72rem var(--text); color: var(--ink-soft);
+}
+.hero-credit a { color: inherit; }
 .hero-images { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .hero-img { position: absolute; bottom: 0; height: min(88%, 900px); width: auto; max-width: none; object-fit: contain; }
 .hero-img-left { left: -4%; }
