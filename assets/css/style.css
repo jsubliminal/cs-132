@@ -391,7 +391,7 @@ code {
 .tone-blue .data-block h3, .tone-blue .data-block-body strong { color: var(--white); }
 .tone-blue .data-block-body { color: rgba(255, 255, 255, 0.9); }
 .conclusion-body { font-size: 1.15rem; color: var(--ink); }
-#discussion .lede { max-width: none; }
+#data .lede, #discussion .lede { max-width: none; }
 
 .constraints {
   margin-top: 32px;
