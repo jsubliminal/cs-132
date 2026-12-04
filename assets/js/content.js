@@ -245,7 +245,7 @@ window.SITE = {
 
   findings: {
     intro:
-      "One chart per research question from our analysis notebook, the hypothesis test results, and the whole story on one map.",
+      "Two charts per research question from our analysis notebook, the hypothesis test results, and the whole story on one map.",
     items: [
       {
         rq: "RQ1",
@@ -264,9 +264,15 @@ window.SITE = {
         charts: [
           {
             type: "image",
-            src: "assets/img/h1_contract_status.png",
-            alt: "Bar charts of the weighted share of contract OFWs by prior occupation, from about 97% for elementary occupations down to 40% for managers, and by household region, about 67% for NCR against 82% outside NCR.",
-            caption: "Weighted share of OFWs on a contract, by job held before leaving and by household region.",
+            src: "assets/img/h1_occupation.png",
+            alt: "Bar chart of the share of OFWs who left for contract work by prior occupation, against an 80% average: elementary occupations 97%, plant and machine operators 96%, craft and trades 95%, agriculture 88%, services and sales 88%, clerical support 78%, technicians 77%, no paid work 70%, professionals 60%, managers 40%.",
+            caption: "Share of OFWs who left for contract work, by job held before leaving.",
+          },
+          {
+            type: "image",
+            src: "assets/img/h1_region.png",
+            alt: "Bar chart of the share of OFWs who left for contract work by household region, against an 80% average: 82% outside NCR and 67% in NCR, 15 percentage points lower.",
+            caption: "Share of OFWs who left for contract work, NCR against the rest of the country.",
           },
         ],
       },
@@ -290,9 +296,15 @@ window.SITE = {
         charts: [
           {
             type: "image",
-            src: "assets/img/h2_savings_allocation.png",
-            alt: "Bar charts of the weighted mean share of remittances saved: about 15% for married, 11% for single and 8% for previously married OFWs, and from under 3% to about 19% across destination regions, highest for Europe and Australia.",
-            caption: "Weighted mean share of remittances set aside as savings, by marital status and by destination region.",
+            src: "assets/img/h2_demographics.png",
+            alt: "Bar chart of the share of remittance-receiving households that saved any of the money, against a 48% average: male OFWs 59%, female 39%, married 54%, single 38%, previously married 34%.",
+            caption: "Share of households that put any remittance into savings, by the OFW's sex and marital status.",
+          },
+          {
+            type: "image",
+            src: "assets/img/h2_destination.png",
+            alt: "Bar chart of the share of remittance-receiving households that saved any of the money by the OFW's country of work, against a 48% average: Europe 64%, Australia 62%, Americas 53%, East Asia 46%, Southeast and South Central Asia 46%, Western Asia 44%, Africa 42%.",
+            caption: "Share of households that put any remittance into savings, by the OFW's region of work. These gaps are not significant once sex, marital status and contract are held constant.",
           },
         ],
       },
@@ -314,9 +326,15 @@ window.SITE = {
         charts: [
           {
             type: "image",
-            src: "assets/img/h3_mode_by_location.png",
-            alt: "Stacked bar charts of remittance mode: formal banks are used by about 53% of urban and 35% of rural households, and by about 63% in NCR, 59% in the Visayas, 40% in Luzon and 27% in Mindanao, with over-the-counter services making up the rest.",
-            caption: "Share of households by reported remittance mode, by urban or rural location and by island group.",
+            src: "assets/img/h3_urban_rural.png",
+            alt: "Bar chart of the share of households receiving remittances through money-transfer services rather than a bank, against a 55% average: rural 63%, urban 48%.",
+            caption: "Share of households receiving remittances through money-transfer services, rural against urban.",
+          },
+          {
+            type: "image",
+            src: "assets/img/h3_island_group.png",
+            alt: "Bar chart of the share of households receiving remittances through money-transfer services rather than a bank, against a 55% average: Mindanao 73%, Luzon 57%, Visayas 40%, NCR 38%.",
+            caption: "Share of households receiving remittances through money-transfer services, by island group.",
           },
         ],
       },
@@ -384,6 +402,118 @@ window.SITE = {
       { name: "RQ273P_SAVINGS", label: "% of remittance spent on savings", use: "RQ2 outcome" },
       { name: "RSWGT", label: "Sample weight", use: "All estimates" },
       { name: "RSVYYR", label: "Survey year", use: "Pooling rounds" },
+    ],
+  },
+
+  ml: {
+    items: [
+      {
+        rq: "RQ1",
+        title: "Why we did not build a model",
+        body: [
+          "We did not train a model to predict who would go abroad for work. The survey covers people who had already gone overseas, so we had no comparison group of people who stayed in the Philippines. It also did not measure their previous domestic wages. Using occupation as a stand-in for wages could unfairly label workers as likely to migrate based on their job, so we limited our analysis to comparing contract-work patterns among the people surveyed.",
+        ],
+        charts: [],
+      },
+      {
+        rq: "RQ2",
+        title: "Can we predict whether families save part of a remittance?",
+        body: [
+          "We compared logistic regression, a simple model for a yes-or-no outcome, with a random forest, which combines many decision trees to capture more complex patterns. Both models predicted whether the receiving family saved any of the money sent home. On records held out from training, the random forest shown in the graphs reached 61% survey-weighted accuracy, and logistic regression reached 60%. Sex and marital status were among the most useful inputs for the forest, but the modest accuracy makes it a poor tool for predicting what an individual family will do. The survey measured savings from money received by the family in the Philippines.",
+        ],
+        charts: [
+          {
+            type: "image",
+            title: "How well did the model predict whether families saved?",
+            src: "assets/img/rq2_confusion_matrix.png",
+            alt: "Confusion matrix for the random forest savings model on 532 held-out households: 68% of non-savers and 46% of savers predicted correctly, 57% correct overall against 51% by always guessing no savings, AUC 0.65.",
+          },
+          {
+            type: "image",
+            title: "Which inputs helped the model most?",
+            src: "assets/img/rq2_feature_importance.png",
+            alt: "Bar chart of how much the savings model's AUC drops when each input is scrambled: sex 0.07, marital status 0.06, age 0.01, destination region and contract status under 0.01, education 0.",
+          },
+        ],
+      },
+      {
+        rq: "RQ3",
+        title: "Can we predict how remittances reach families?",
+        body: [
+          "We used the same two models to predict whether remittances arrived through a bank or a grouped non-bank channel, such as a money-transfer service. We left out door-to-door transfers because the survey recorded only three cases. The random forest shown in the graphs reached 71% survey-weighted accuracy on records held out from training, and logistic regression reached 74%. Income and education were more useful to the forest than location for predicting the channel families used. That pattern can help guide follow-up research on fees, convenience, and service availability, which the model did not measure directly.",
+        ],
+        charts: [
+          {
+            type: "image",
+            title: "How well did the model distinguish bank from non-bank transfers?",
+            src: "assets/img/rq3_confusion_matrix.png",
+            alt: "Confusion matrix for the random forest channel model on 539 held-out households: 71% of bank users and 73% of money-transfer users predicted correctly, 72% correct overall against 57% by always guessing money-transfer, AUC 0.77.",
+          },
+          {
+            type: "image",
+            title: "Which inputs helped the model most?",
+            src: "assets/img/rq3_feature_importance.png",
+            alt: "Bar chart of how much the channel model's AUC drops when each input is scrambled: OFW's monthly income 0.11, education 0.06, island group 0.02, urban or rural 0.01, age 0.",
+          },
+        ],
+      },
+    ],
+    note:
+      "We trained on about 80% of the records and tested on the remaining 20%, keeping records from the same household together. We used survey weights when training and scoring the models and checked how well each model separated the two outcomes using ROC-AUC. The random forest used 300 trees and at least eight records per leaf. We used fixed settings for this comparison.",
+  },
+
+  discussion: {
+    intro:
+      "Analyzing all the findings, it is shown that OFW’s financial journey is shaped by different forces at each stage, from how workers enter overseas employment to how families allocate remittances and receive funds at home. While pre-departure occupation and regional origin strongly distinguish formal contract workers from non-contract migrants, having an overseas contract or higher educational credentials does not automatically translate into household savings. Instead, family and demographic dynamics influence whether remittances are saved, while local geographic infrastructure determines how the funds are passed to their families.",
+    blocks: [
+      {
+        title: "Pre-Departure Occupation, Origin, and Contractual Migration (RQ1)",
+        body: [
+          "Formal contractual migration is heavily concentrated among workers from manual and elementary backgrounds, as well as migrants originating outside NCR. Over 95% of surveyed OFWs who previously worked in elementary occupations (~97%), plant and machine operation (~96%), or craft and trades (~95%) hold formal overseas contracts, compared with roughly 60% of former professionals and 40% of managers. On the other hand, workers from outside NCR show a substantially higher contractual share (~82%) than those from NCR (~67%). Since the survey captures only overseas Filipinos and omits non-migrants and local wage data, these patterns reflect how overseas recruitment pipelines operate rather than proving that low domestic wages directly push workers abroad. Blue-collar and provincial labor migration relies heavily on standardized agency contracts, whereas managerial and professional mobility often occurs through non-contract or alternative employment arrangements.",
+        ],
+      },
+      {
+        title: "Remittance Allocation to Household Savings (RQ2)",
+        body: [
+          "Household remittance saving is heavily concentrated among male and married OFWs, compared with a 48% baseline across all surveyed remittance-receiving households. Roughly 59% of households with male OFWs and 54% of those with married workers put at least some remittances into savings, compared with only 39% for female OFWs, 38% for single workers, and 34% for previously married remitters. On the other hand, raw comparisons by country of work show higher saving rates among households of OFWs in Europe (64%), Australia (62%), and the Americas (53%) than in Asian destinations such as East Asia (46%), Southeast and South Central Asia (46%), and Western Asia (44%). Since contract status, prior education, and destination region show no statistically significant effect once worker demographics are accounted for, these regional gaps reflect differences in migrant composition rather than host-country or formal contract status directly driving savings. Shared financial goals and household structures among married and male remitters encourage setting funds aside, whereas single and previously married workers see a greater share of their remittances absorbed by immediate household expenses.",
+        ],
+      },
+      {
+        title: "Geographic Disparities in Remittance Channels (RQ3)",
+        body: [
+          "Household location strongly shapes how remittances enter the Philippine financial system, exposing sharp divides across both urban–rural boundaries and island groups. Urban households receive just over half of their remittances through formal banks (~53%), whereas rural households rely predominantly on over-the-counter (OTC) outlets (~65%). Analyzing by island group highlights an even wider gap where formal bank usage is highest in NCR (~63%) and Visayas (~59%), drops in the rest of Luzon (~40%), and falls to roughly 27% in Mindanao, where nearly three-quarters of remittances (~73%) are claimed over the counter. Because door-to-door delivery appears in only three survey records, these patterns meaningfully reflect the trade-off between formal banking and OTC networks. This data exposes a lack of regional bank accessibility, high transaction costs, and limited familiarity with digital or branch banking, rather than uniform consumer preference.",
+        ],
+      },
+      {
+        title: "Limitations",
+        body: [
+          "A primary limitation of this study is the absence of regional baseline data for non-OFWs, including provincial wage distributions, local unemployment rates, and regional poverty incidence. Our NCR versus outside-NCR analysis captures conditional differences among individuals who already migrated rather than true regional push factors across the full population. Furthermore, the dataset omits exact peso figures for specific categories, such as pre-departure domestic wages, overseas salaries, total remittance inflows, recruitment fees, household debt, and dependency ratios, thereby forcing reliance on indirect proxies like prior occupation and region when evaluating savings without a complete household balance-sheet context.",
+        ],
+      },
+    ],
+  },
+
+  callToAction: {
+    blocks: [
+      {
+        title: "For the Philippine Government",
+        body: [
+          "Prioritize regional job creation and living-wage domestic employment so Filipinos do not have to rely on contractual work abroad to support their families. Because contractual migration is heavily concentrated among workers from elementary (~97%), plant and machine operation (~96%), and craft and trade (~95%) backgrounds as well as households outside the National Capital Region (~82% contractual share versus ~67% in NCR), agencies should expand regional industrial development and local enterprise pathways beyond Metro Manila. Strengthening domestic employment roadmaps alongside reintegration and livelihood programs ensures that working overseas becomes a voluntary career choice rather than an economic necessity driven by regional wage gaps.",
+        ],
+      },
+      {
+        title: "For Banks, Rural Financial Institutions, and Fintech Providers",
+        body: [
+          "Design low-fee, accessible remittance-to-savings products tailored to every Philippine region, especially rural communities and Mindanao, where reliance on over-the-counter (OTC) services reaches ~65% and ~73%, and formal bank adoption falls to ~35% and ~27%. Financial institutions should focus on more accessible digital remittances and partner with local rural banks, cooperatives, and mobile wallet networks to enable direct cross-border transfers into interest-bearing savings accounts without requiring visits to urban branches. Pairing regional onboarding with automated savings tools tailored to different household structures can help families turn overseas earnings into lasting financial security.",
+        ],
+      },
+    ],
+  },
+
+  conclusion: {
+    body: [
+      "This study examined the economic situation of OFWs across three linked dimensions: entry into contractual employment, household allocation of remittances toward savings, and geographic access to formal remittance channels. The analysis shows that while pre-departure occupation and non-NCR origin strongly structure formal contract migration, household savings depend on worker sex and marital status rather than contract status, education, or destination region. Additionally, it shows that local geography dictates whether families rely on formal banks or over-the-counter services.",
+      "Ultimately, these findings reflect the reality that for many Filipinos, especially blue-collar workers and those outside Metro Manila, working abroad is an economic necessity rather than a choice, underscoring the Philippine government’s primary responsibility to drive inclusive regional development and create living-wage domestic jobs so families are not forced apart to survive. Until domestic economic reforms close these regional opportunity gaps, this research empowers Filipinos with practical evidence to make more informed decisions where prospective migrants can weigh overseas contracts realistically rather than assuming formal employment or higher-paying destinations automatically yield savings. They can keep in mind that households can commit to intentional savings rules before remittances are absorbed by daily consumption, and families in rural areas and Mindanao can transition from over-the-counter outlets to formal banking channels to build lasting financial resilience.",
     ],
   },
 

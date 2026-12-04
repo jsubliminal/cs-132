@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261125a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204a">
 </head>
 <body>
   <svg class="sr-only" aria-hidden="true" focusable="false">
@@ -36,8 +36,12 @@
         <a href="#background">Background</a>
         <a href="#questions">Questions</a>
         <a href="#data">Data</a>
-        <a href="#findings">Findings</a>
         <a href="#methodology">Method</a>
+        <a href="#findings">Findings</a>
+        <a href="#ml">Models</a>
+        <a href="#discussion">Discussion</a>
+        <a href="#action">Action</a>
+        <a href="#conclusion">Conclusion</a>
         <a href="#team">Team</a>
       </nav>
     </div>
@@ -107,6 +111,22 @@
       </div>
     </section>
 
+    <section id="methodology" class="section tone-white" data-tone="white">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="display reveal">Method&shy;ology</h2>
+          <p class="lede" data-bind="methodology.intro"></p>
+        </header>
+        <div id="method-steps" class="method-steps"></div>
+        <div class="table-scroll reveal">
+          <table class="var-table">
+            <thead><tr><th scope="col">Variable</th><th scope="col">Meaning</th><th scope="col">Used for</th></tr></thead>
+            <tbody id="var-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="findings" class="section tone-blue" data-tone="blue">
       <div class="wrap">
         <header class="section-head">
@@ -135,19 +155,41 @@
       </div>
     </section>
 
-    <section id="methodology" class="section tone-white" data-tone="white">
+    <section id="ml" class="section tone-blue" data-tone="blue">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="display reveal">Method&shy;ology</h2>
-          <p class="lede" data-bind="methodology.intro"></p>
+          <h2 class="display reveal">Machine Learning</h2>
         </header>
-        <div id="method-steps" class="method-steps"></div>
-        <div class="table-scroll reveal">
-          <table class="var-table">
-            <thead><tr><th scope="col">Variable</th><th scope="col">Meaning</th><th scope="col">Used for</th></tr></thead>
-            <tbody id="var-rows"></tbody>
-          </table>
-        </div>
+        <div id="ml-list" class="findings"></div>
+        <p class="ml-note reveal" data-bind="ml.note"></p>
+      </div>
+    </section>
+
+    <section id="discussion" class="section tone-white" data-tone="white">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="display reveal">Dis&shy;cussion</h2>
+          <p class="lede" data-bind="discussion.intro"></p>
+        </header>
+        <div id="discussion-blocks"></div>
+      </div>
+    </section>
+
+    <section id="action" class="section tone-blue" data-tone="blue">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="display reveal">Call to Action</h2>
+        </header>
+        <div id="action-blocks"></div>
+      </div>
+    </section>
+
+    <section id="conclusion" class="section tone-white" data-tone="white">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="display reveal">Con&shy;clusion</h2>
+        </header>
+        <div id="conclusion-body" class="conclusion-body"></div>
       </div>
     </section>
 
@@ -174,7 +216,7 @@
 
   <noscript><p class="wrap">This site needs JavaScript enabled to load its content.</p></noscript>
 
-  <script src="assets/js/content.js?v=20261125a"></script>
-  <script src="assets/js/main.js?v=20261125a"></script>
+  <script src="assets/js/content.js?v=20261204a"></script>
+  <script src="assets/js/main.js?v=20261204a"></script>
 </body>
 </html>

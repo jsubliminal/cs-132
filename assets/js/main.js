@@ -121,11 +121,14 @@
       <span class="bg-stat-label">${inline(st.label)}</span>
     </div>`).join("") + ((BG.stats || []).length ? `<p class="bg-stat-source">Source: PSA (2024).</p>` : "");
 
-  $("bg-blocks").innerHTML = (BG.blocks || []).map((d) => `
+  const paras = (list) => (list || []).map((p) => `<p>${inline(p)}</p>`).join("");
+  const blocks = (list) => (list || []).map((d) => `
     <section class="data-block reveal">
       <h3>${inline(d.title)}</h3>
-      <div class="data-block-body">${(d.body || []).map((p) => `<p>${inline(p)}</p>`).join("")}</div>
+      <div class="data-block-body">${paras(d.body)}</div>
     </section>`).join("");
+
+  $("bg-blocks").innerHTML = blocks(BG.blocks);
 
   $("sdg-cards").innerHTML = (BG.sdgs || []).map((g) => `
     <article class="sdg-card reveal" style="--sdg:${escapeHTML(g.color || "#0f74d6")}">
@@ -287,6 +290,20 @@
         <div class="finding-charts">${charts || placeholder}</div>
       </article>`;
   }).join("");
+
+  $("ml-list").innerHTML = S.ml.items.map((m) => `
+    <article class="finding glass reveal" id="ml-${escapeHTML(m.rq.toLowerCase())}">
+      <header class="finding-head">
+        <span class="finding-rq">${escapeHTML(m.rq)}</span>
+        <div><h3>${inline(m.title)}</h3></div>
+      </header>
+      <div class="finding-summary">${paras(m.body)}</div>
+      ${m.charts.length ? `<div class="finding-charts">${m.charts.map(renderChart).join("")}</div>` : ""}
+    </article>`).join("");
+
+  $("discussion-blocks").innerHTML = blocks(S.discussion.blocks);
+  $("action-blocks").innerHTML = blocks(S.callToAction.blocks);
+  $("conclusion-body").innerHTML = paras(S.conclusion.body);
 
   const results = S.findings.results;
   $("results-rows").innerHTML = results.rows.map((r) => `
