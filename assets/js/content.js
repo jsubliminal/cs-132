@@ -459,7 +459,7 @@ window.SITE = {
       },
     ],
     note:
-      "We trained on about 80% of the records and tested on the remaining 20%, keeping records from the same household together. We used survey weights when training and scoring the models and checked how well each model separated the two outcomes using ROC-AUC. The random forest used 300 trees and at least eight records per leaf. We used fixed settings for this comparison.",
+      "We trained on about 80% of the records and tested on the remaining 20%, keeping records from the same household together. We used survey weights when training and scoring the models and checked how well each model separated the two outcomes using ROC-AUC. The random forest used 300 trees and at least eight records per leaf. We used fixed settings for this comparison. The accuracy figures in the text are survey-weighted, while the percentages inside the charts are unweighted counts of held-out households, so the two differ slightly.",
   },
 
   discussion: {
